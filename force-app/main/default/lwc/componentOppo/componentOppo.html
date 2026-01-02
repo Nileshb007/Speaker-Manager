@@ -1,0 +1,55 @@
+<template>
+  <lightning-card title="Opportunity Record View" icon-name="standard:opportunity">
+    <lightning-tabset variant="scoped" active-tab-value={activeTab} onactive={handleTabChange}>
+
+      <lightning-tab label="Details" value="details">
+        <template if:true={isDetailsTab}>
+          <c-details record-id={recordId}></c-details>
+        </template>
+      </lightning-tab>
+
+      <lightning-tab label="Opportunity Line Items" value="lineitems">
+        <template if:true={isLineItemsTab}>
+          <c-oppoline record-id={recordId}></c-oppoline>
+        </template>
+      </lightning-tab>
+
+       <lightning-tab label="Quote" value="quote">
+        <template if:true={isQuoteTab}>
+          <c-quote record-id={recordId}></c-quote>
+        </template>
+      </lightning-tab>
+
+      <lightning-tab label="RFQ" value="rfq">
+        <template if:true={isRFQTab}>
+          <c-quote record-id={recordId}></c-quote>
+        </template>
+      </lightning-tab>
+
+      <lightning-tab label="Sales Order" value="salesOrder">
+        <template if:true={isSalesTab}>
+          <c-sales-Order record-id={recordId}></c-sales-Order>
+        </template>
+      </lightning-tab>
+
+      <lightning-tab label="Invoice" value="invoice">
+        <template if:true={isinvoiceTab}>
+          <c-sales-Order record-id={recordId}></c-sales-Order>
+        </template>
+      </lightning-tab>
+
+
+       <lightning-tab label="Notes & Attachment" value="notes">
+        <template if:true={isnotesTab}>
+          <c-sales-Order record-id={recordId}></c-sales-Order>
+        </template>
+      </lightning-tab>
+
+      
+
+      
+
+      
+    </lightning-tabset>
+  </lightning-card>
+</template>

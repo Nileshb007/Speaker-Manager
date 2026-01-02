@@ -1,0 +1,34 @@
+<template>
+    <lightning-card title="Speaker Details & Availability">
+
+        <!-- No speaker selected -->
+        <template if:false={speakerId}>
+            <p>Select a speaker</p>
+        </template>
+
+        <!-- Speaker selected -->
+        <template if:true={speakerId}>
+
+            <p><b>Speciality:</b> {speciality}</p>
+            <p><b>Bio:</b> {bio}</p>
+
+            <!-- Date picker (future only) -->
+            <lightning-input
+                type="date"
+                label="Session Date"
+                min={minDate}
+                onchange={handleDateChange}>
+            </lightning-input>
+
+            <!-- Create button -->
+            <lightning-button
+                label="Create Assignment"
+                variant="brand"
+                disabled={isCreateDisabled}
+                onclick={handleCreate}>
+            </lightning-button>
+
+        </template>
+
+    </lightning-card>
+</template>

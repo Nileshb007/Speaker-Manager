@@ -1,0 +1,47 @@
+<template>
+    <lightning-card title="All Contacts (Tracked)">
+        <!-- Input Field -->
+        <lightning-input 
+            label="Type Something" 
+            onchange={handleInputChange} 
+            class="slds-p-around_small">
+        </lightning-input>
+
+        <p class="slds-p-horizontal_small">You typed: {inputValue}</p>
+
+        <!-- Contact Table -->
+        <template if:true={contactList}>
+            <table class="slds-table slds-table_cell-buffer slds-table_bordered">
+                <thead>
+                    <tr>
+                        <th>First Name</th>
+                        <th>Last Name</th>
+                        <th>Email</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <template for:each={contactList} for:item="con">
+                        <tr key={con.Id}>
+                            <td>{con.FirstName}</td>
+                            <td>{con.LastName}</td>
+                            <td>{con.Email}</td>
+                            <td>
+                                <!-- ✅ Fixed: Removed self-closing slash -->
+                                <lightning-button 
+                                    label="Remove" 
+                                    onclick={handleRemove} 
+                                    data-id={con.Id}>
+                                </lightning-button>
+                            </td>
+                        </tr>
+                    </template>
+                </tbody>
+            </table>
+        </template>
+
+        <template if:true={error}>
+            <p style="color:red;">Error loading contacts: {error.message}</p>
+        </template>
+    </lightning-card>
+</template>

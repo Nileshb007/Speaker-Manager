@@ -1,0 +1,32 @@
+<template>
+    <lightning-card title="Accounts">
+<!-- Name input field -->
+<lightning-input
+    label="Name Box 2"
+    name="name"
+    value={name}
+    onchange={handleInputChange}>
+</lightning-input>
+
+
+        <lightning-textarea
+            label="Text Area"
+            name="message"
+            value={message}
+            onchange={handleInputChange}> <!-- ✅ Not nested -->
+        </lightning-textarea>
+
+        <lightning-button 
+            label="Submit Feedback" 
+            onclick={handleSubmit}>
+        </lightning-button>
+
+        <template if:true={submitted}>
+            <div class="slds-m-top_medium slds-box slds-theme_alert-texture">
+                <p><strong>Thank you, {name}!</strong></p>
+                <p>{message}</p>
+            </div>
+        </template>
+        
+    </lightning-card>
+</template>

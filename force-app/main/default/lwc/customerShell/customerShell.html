@@ -1,0 +1,53 @@
+<template>
+  <lightning-card title="Customer 360">
+    <div class="slds-grid slds-wrap slds-p-around_small">
+
+      <!-- LEFT: Summary -->
+      <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-3">
+     <c-c-summary account={account}></c-c-summary>
+
+      </div>
+
+      <!-- RIGHT: Cases + Opportunities -->
+      <div class="slds-col slds-size_1-of-1 slds-medium-size_2-of-3">
+
+        <c-c-cases-table 
+            cases={recentCases} 
+            oncreatecase={handleCreateCase}>
+        </c-c-cases-table>
+
+        <template if:true={opps}>
+          <section class="slds-m-top_medium">
+            <lightning-card title="Top Open Opportunities">
+              <div class="slds-p-around_small">
+
+                <template if:true={opps.length}>
+                  <ul>
+                    <template for:each={opps} for:item="op">
+                      <li key={op.Id}>
+                        <lightning-button 
+                          variant="base"
+                          label={op.Name}
+                          title="Open Opportunity"
+                          onclick={openOpportunity}
+                          data-id={op.Id}>
+                        </lightning-button>
+                        &nbsp; — {op.StageName} — {op.Amount}
+                      </li>
+                    </template>
+                  </ul>
+                </template>
+
+                <template if:false={opps.length}>
+                  <div>No open opportunities found.</div>
+                </template>
+
+              </div>
+            </lightning-card>
+          </section>
+        </template>
+
+      </div>
+    </div>
+  </lightning-card>
+</template>

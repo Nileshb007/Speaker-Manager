@@ -1,0 +1,62 @@
+<template>
+    <lightning-card title="Edit Products">
+        <div class="slds-p-around_medium">
+
+            <template if:true={savedProducts}>
+                <template for:each={savedProducts} for:item="prod">
+                    <div key={prod.key} class="slds-box slds-m-bottom_small">
+
+                        <lightning-input 
+                            label="Category" 
+                            value={prod.category} 
+                            data-id="category" 
+                            data-key={prod.key} 
+                            onchange={handleChange}>
+                        </lightning-input>
+
+                        <lightning-input 
+                            label="Subcategory" 
+                            value={prod.subcategory} 
+                            data-id="subcategory" 
+                            data-key={prod.key} 
+                            onchange={handleChange}>
+                        </lightning-input>
+
+                        <lightning-textarea 
+                            label="Description" 
+                            value={prod.description} 
+                            data-id="description" 
+                            data-key={prod.key} 
+                            onchange={handleChange}>
+                        </lightning-textarea>
+
+                        <lightning-input 
+                            label="Price" 
+                            type="number" 
+                            value={prod.price} 
+                            data-id="price" 
+                            data-key={prod.key} 
+                            onchange={handleChange}>
+                        </lightning-input>
+
+                    </div>
+                </template>
+
+                <lightning-button 
+                    label="Save All Changes" 
+                    variant="brand" 
+                    onclick={saveAllChanges}>
+                </lightning-button>
+            </template>
+
+            <template if:true={message}>
+                <p class="slds-text-color_success slds-m-top_small">{message}</p>
+            </template>
+
+            <template if:false={savedProducts}>
+                <p>No products to edit.</p>
+            </template>
+
+        </div>
+    </lightning-card>
+</template>

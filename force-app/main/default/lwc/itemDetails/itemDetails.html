@@ -1,0 +1,53 @@
+<template>
+    <lightning-card title="Add Product Info">
+        <div class="slds-p-around_medium">
+
+            <!-- Product Details Section -->
+            <h3>Product Details</h3>
+            <lightning-input 
+                label="Category" 
+                value={category} 
+                data-id="category" 
+                onchange={handleChange}>
+            </lightning-input>
+
+            <lightning-input 
+                label="Subcategory" 
+                value={subcategory} 
+                data-id="subcategory" 
+                onchange={handleChange}>
+            </lightning-input>
+
+            <lightning-textarea 
+                label="Product Description" 
+                value={description} 
+                data-id="description" 
+                onchange={handleChange}>
+            </lightning-textarea>
+
+            <!-- Price Details Section -->
+            <h3 class="slds-m-top_medium">Price Details</h3>
+            <lightning-input 
+                label="Price" 
+                type="number" 
+                value={price} 
+                data-id="price" 
+                onchange={handleChange}>
+            </lightning-input>
+
+            <div class="slds-m-top_medium">
+                <lightning-button 
+                    label="Save Product" 
+                    variant="brand" 
+                    onclick={saveProduct}>
+                </lightning-button>
+            </div>
+
+            <!-- Show Entered Data -->
+            <template if:true={message}>
+                <p class="slds-text-color_success slds-m-top_small">{message}</p>
+            </template>
+
+        </div>
+    </lightning-card>
+</template>

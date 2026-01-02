@@ -1,0 +1,19 @@
+<template>
+    <lightning-card title="Speaker Search">
+        <lightning-input label="Name" onchange={handleName}></lightning-input>
+
+        <lightning-combobox
+            label="Speciality"
+            options={options}
+            onchange={handleSpeciality}>
+        </lightning-combobox>
+
+        <lightning-button
+            label="Search"
+            variant="brand"
+            onclick={searchSpeakers}>
+        </lightning-button>
+<!-- 
+        <c-speaker-list speakers={speakers}></c-speaker-list> -->
+    </lightning-card>
+</template>

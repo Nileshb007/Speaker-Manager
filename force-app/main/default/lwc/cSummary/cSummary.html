@@ -1,0 +1,23 @@
+<template>
+  <lightning-card>
+    <div class="slds-p-around_small">
+      <h2>{accountName}</h2>
+
+      <p>City: {accountCity}</p>
+
+      <p>Revenue: {formattedRevenue}</p>
+
+      <template if:true={ownerId}>
+        <p>
+          Owner:
+          <lightning-button 
+            variant="base"
+            label="Open Owner"
+            onclick={openOwner}
+            data-id={ownerId}>
+          </lightning-button>
+        </p>
+      </template>
+    </div>
+  </lightning-card>
+</template>

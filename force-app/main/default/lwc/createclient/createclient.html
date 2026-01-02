@@ -1,0 +1,122 @@
+<template>
+    <!-- Page Container with white background -->
+    <div class="slds-p-around_small" style="background-color: #ffffff; min-height: 100vh;">
+
+        <!-- Cards Container -->
+        <div class="slds-grid slds-wrap slds-gutters">
+
+            <!-- ===== Account Card ===== -->
+            <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-3" style="margin-bottom: 10px;">
+                <lightning-card title="Account" icon-name="standard:account" class="custom-card slds-m-horizontal_small">
+                    <div style="background-color:#f0f8ff; padding:12px; border-radius:6px; border:1px solid #d0e7ff;">
+                        <!-- Account content -->
+                        <header class="slds-text-heading_medium slds-m-bottom_small slds-border_bottom"></header>
+
+                        <div class="custom-label">
+                            <label>Account Name <span class="required-asterisk">*</span></label>
+                            <lightning-input value={account.Name} onchange={handleAccountNameChange}></lightning-input>
+                        </div>
+
+                        <div class="two-column">
+                            <lightning-combobox label="Account Type" value={account.Type} options={typeOptions} onchange={handleAccountTypeChange}></lightning-combobox>
+                            <lightning-input label="Company Email" type="email" value={account.AccountEmail__c} onchange={handleAccountEmailChange}></lightning-input>
+                        </div>
+
+                        <div class="two-column">
+                            <lightning-input label="Phone" type="phone" value={account.Phone} onchange={handlePhoneChange}></lightning-input>
+                            <lightning-input label="Website" type="url" value={account.Website} onchange={handleWebsiteChange}></lightning-input>
+                        </div>
+
+                        <div class="two-column">
+                            <lightning-combobox label="Industry" value={account.Industry} options={industryOptions} onchange={handleIndustryChange}></lightning-combobox>
+                            <lightning-input label="Annual Income" type="currency" value={account.AnnualRevenue} onchange={handleAnnualIncomeChange}></lightning-input>
+                        </div>
+
+                        <div class="two-column">
+                            <lightning-input label="No Of Employees" type="number" value={numberOfEmployees} onchange={handleEmployeesChange}></lightning-input>
+                        </div>
+
+                        <!-- Billing Address Highlight -->
+                        <header class="slds-text-heading_small slds-m-top_medium slds-border_top slds-m-top_small slds-m-bottom_small"
+                                style="background-color:#e6f7ff; padding:8px; border-radius:6px; font-weight:600; color:#1a73e8;">
+                            Company Address
+                        </header>
+
+                        <lightning-input label="Street" value={account.BillingAddress.street} onchange={handleStreetChange} class="slds-m-bottom_small"></lightning-input>
+
+                        <div class="two-column">
+                            <lightning-input label="City" value={account.BillingAddress.city} onchange={handleCityChange}></lightning-input>
+                            <lightning-input label="State" value={account.BillingAddress.state} onchange={handleStateChange}></lightning-input>
+                        </div>
+
+                        <div class="two-column">
+                            <lightning-input label="Country" value={account.BillingAddress.country} onchange={handleCountryChange}></lightning-input>
+                            <lightning-input label="Pincode" value={account.BillingAddress.postalCode} onchange={handlePincodeChange}></lightning-input>
+                        </div>
+                    </div>
+                </lightning-card>
+            </div>
+
+            <!-- ===== Contact Card ===== -->
+            <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-3" style="margin-bottom: 10px;">
+                <lightning-card title="Contact" icon-name="standard:contact" class="custom-card slds-m-horizontal_small">
+                    <div style="background-color:#f0f8ff; padding:12px; border-radius:6px; border:1px solid #d0e7ff;">
+                        <!-- Contact content -->
+                        <header class="slds-text-heading_medium slds-m-bottom_small slds-border_bottom"></header>
+
+                        <div class="two-column">
+                            <div class="custom-label">
+                                <label>First Name</label>
+                                <lightning-input value={contact.FirstName} onchange={handleContactFirstNameChange}></lightning-input>
+                            </div>
+                            <div class="custom-label">
+                                <label>Last Name <span class="required-asterisk">*</span></label>
+                                <lightning-input value={contact.LastName} onchange={handleContactLastNameChange}></lightning-input>
+                            </div>
+                        </div>
+
+                        <div class="two-column">
+                            <lightning-input label="Phone" type="phone" value={contact.Phone} onchange={handleContactPhoneChange}></lightning-input>
+                            <lightning-input label="Email" type="email" value={contact.Email} onchange={handleContactEmailChange}></lightning-input>
+                        </div>
+                    </div>
+                </lightning-card>
+            </div>
+
+            <!-- ===== Opportunity Card ===== -->
+            <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-3" style="margin-bottom: 10px;">
+                <lightning-card title="Opportunity" icon-name="standard:opportunity" class="custom-card slds-m-horizontal_small">
+                    <div style="background-color:#f0f8ff; padding:12px; border-radius:6px; border:1px solid #d0e7ff;">
+                        <!-- Opportunity content -->
+                        <header class="slds-text-heading_medium slds-m-bottom_small slds-border_bottom"></header>
+
+                        <div class="two-column">
+                            <lightning-combobox label="Stage" value={opportunity.StageName} options={stageOptions} onchange={handleStageChange} required></lightning-combobox>
+                            <lightning-input label="Close Date" type="date" value={opportunity.CloseDate} onchange={handleCloseDateChange} required></lightning-input>
+                        </div>
+
+                        <div class="two-column">
+                            <lightning-combobox label="Lead Source" value={opportunity.LeadSource} options={leadSourceOptions} onchange={handleLeadSourceChange}></lightning-combobox>
+                            <lightning-input label="Description" type="text" value={opportunity.Description} onchange={handleDescriptionChange}></lightning-input>
+                        </div>
+                    </div>
+                </lightning-card>
+                <template if:true={linkedContactName}>
+    <div class="slds-m-top_small slds-p-around_x-small" style="background-color:#e6ffe6; border-radius:6px; border:1px solid #b2ffb2;">
+        <p class="slds-text-title_bold">Linked Contact:</p>
+        <p>{linkedContactName}</p>
+    </div>
+</template>
+
+            </div>
+
+        </div>
+
+        <!-- ===== Action Buttons ===== -->
+        <div class="slds-m-top_medium slds-text-align_center">
+            <lightning-button label="Cancel" onclick={handleCancel} class="slds-m-right_small"></lightning-button>
+            <lightning-button variant="brand" label="Save" onclick={handleSave}></lightning-button>
+        </div>
+
+    </div>
+</template>

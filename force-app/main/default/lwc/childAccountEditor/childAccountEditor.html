@@ -1,0 +1,20 @@
+<template>
+    <lightning-card title="Child Component">
+        <template if:true={account}>
+            <p><strong>Account ID:</strong> {account.Id}</p>
+            <p><strong>Current Name:</strong> {account.Name}</p>
+
+            <lightning-input
+                label="Enter new Account Name"
+                value={newName}
+                onchange={handleNameChange}>
+            </lightning-input>
+
+            <lightning-button
+                variant="brand"
+                label="Update Account"
+                onclick={handleUpdate}>
+            </lightning-button>
+        </template>
+    </lightning-card>
+</template>

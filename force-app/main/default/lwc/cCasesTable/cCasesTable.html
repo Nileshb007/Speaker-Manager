@@ -1,0 +1,17 @@
+<template>
+  <lightning-card title="Recent Cases">
+    <lightning-datatable
+      key-field="Id"
+      data={cases}
+      columns={columns}
+      hide-checkbox-column>
+    </lightning-datatable>
+
+    <div class="slds-p-top_small">
+      <lightning-button 
+        label="Create Case"
+        onclick={createCase}>
+      </lightning-button>
+    </div>
+  </lightning-card>
+</template>

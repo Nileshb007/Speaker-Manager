@@ -1,0 +1,44 @@
+<template>
+
+ <lightning-input 
+        type="search"
+        label="Search Cases"
+        value={searchKey}
+        onchange={handleSearch}
+    ></lightning-input>
+
+    <div class="slds-grid slds-m-top_small">
+        <lightning-combobox
+            label="Status"
+            value={statusFilter}
+            options={statusOptions}
+            onchange={handleStatusChange}>
+        </lightning-combobox>
+
+           <lightning-combobox
+            label="Priority"
+            value={priorityFilter}
+            options={priorityOptions}
+            onchange={handlePriorityChange}>
+        </lightning-combobox>
+    </div>
+
+     <lightning-datatable
+        key-field="Id"
+        data={caseList}
+        columns={columns}
+        onsave={handleAssign}
+        onrowaction={handleRowAction}>
+    </lightning-datatable>
+
+     <c-pagination 
+        page={page}
+        total={totalRecords}
+        onprevious={handlePrev}
+        onnext={handleNext}>
+    </c-pagination>
+
+    </div>
+
+
+</template>

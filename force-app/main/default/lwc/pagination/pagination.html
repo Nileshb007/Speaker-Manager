@@ -1,0 +1,20 @@
+<template>
+    <!-- Previous Button -->
+    <lightning-button 
+        label="Previous"
+        onclick={prevPage}
+        disabled={isFirstPage}>
+    </lightning-button>
+
+    <!-- Page Number Showing -->
+    <span class="slds-m-horizontal_small">
+        Page {page}
+    </span>
+
+    <!-- Next Button -->
+    <lightning-button 
+        label="Next"
+        onclick={nextPage}
+        disabled={isLastPage}>
+    </lightning-button>
+</template>

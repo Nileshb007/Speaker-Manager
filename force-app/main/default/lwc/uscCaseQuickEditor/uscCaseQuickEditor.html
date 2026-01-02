@@ -1,0 +1,54 @@
+<template>
+    <lightning-card title="Case Quick Editor">
+
+        <div class="slds-p-around_medium">
+
+            <!-- SUBJECT FIELD -->
+            <lightning-input 
+                label="Subject"
+                value={subject}
+                onchange={handleSubjectChange}>
+            </lightning-input>
+
+            <!-- STATUS PICKLIST -->
+            <lightning-combobox
+                label="Status"
+                value={status}
+                options={statusOptions}
+                onchange={handleStatusChange}>
+            </lightning-combobox>
+
+            <!-- PRIORITY PICKLIST -->
+            <lightning-combobox
+                label="Priority"
+                value={priority}
+                options={priorityOptions}
+                onchange={handlePriorityChange}>
+            </lightning-combobox>
+
+            <!-- SAVE BUTTON -->
+            <lightning-button 
+                variant="brand" 
+                label="Save Case"
+                class="slds-m-top_small"
+                onclick={saveCase}>
+            </lightning-button>
+        </div>
+
+        <div class="slds-p-around_medium">
+
+            <h3 class="slds-text-heading_small slds-m-bottom_small">Related Tasks</h3>
+
+            <!-- DATATABLE -->
+            <lightning-datatable
+                key-field="Id"
+                data={taskList}
+                columns={columns}
+                draft-values={draftValues}
+                onsave={handleTaskSave}>
+            </lightning-datatable>
+
+        </div>
+
+    </lightning-card>
+</template>

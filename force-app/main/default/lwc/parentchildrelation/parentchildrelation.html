@@ -1,0 +1,20 @@
+<template>
+    <lightning-card title="Parent Component">
+        <template if:true={accounts}>
+            <lightning-combobox
+                name="accounts"
+                label="Select Account"
+                options={accountOptions}
+                value={selectedAccountId}
+                onchange={handleAccountChange}>
+            </lightning-combobox>
+        </template>
+
+        <template if:true={selectedAccount}>
+            <c-child-account-editor
+                account={selectedAccount}
+                onupdateaccount={handleAccountUpdate}>
+            </c-child-account-editor>
+        </template>
+    </lightning-card>
+</template>

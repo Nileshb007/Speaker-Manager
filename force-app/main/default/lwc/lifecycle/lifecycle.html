@@ -1,0 +1,20 @@
+<template>
+    <lightning-card title="Lifecycle Demo with Real Data">
+        <div class="slds-m-around_medium">
+            <p><b>Status:</b> {message}</p>
+
+            <template if:true={accounts}>
+                <lightning-datatable
+                    key-field="Id"
+                    data={accounts}
+                    columns={columns}
+                    hide-checkbox-column="true">
+                </lightning-datatable>
+            </template>
+
+            <template if:true={error}>
+                <p class="slds-text-color_error">Error fetching data.</p>
+            </template>
+        </div>
+    </lightning-card>
+</template>

@@ -1,0 +1,12 @@
+<template>
+    <lightning-card title="Subscriber Component" icon-name="standard:account">
+        <div class="slds-p-around_medium">
+            <template if:true={receivedAccount}>
+                <p>📩 Received Account: <strong>{receivedAccount}</strong></p>
+            </template>
+            <template if:false={receivedAccount}>
+                <p>No message received yet.</p>
+            </template>
+        </div>
+    </lightning-card>
+</template>

@@ -1,0 +1,12 @@
+<template>
+    <lightning-button label="Open Popup" onclick={handleOpen}></lightning-button>
+
+    <template if:true={showPopup}>
+        <div class="popup-backdrop"></div>
+        <div class="popup-box">
+            <h3>Quote Popup</h3>
+            <p>This is a 4x4 styled popup.</p>
+            <lightning-button label="Close" onclick={handleClose}></lightning-button>
+        </div>
+    </template>
+</template>

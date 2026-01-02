@@ -1,0 +1,26 @@
+<template>
+    <lightning-card
+    title="Contact Surrogacy">
+    <template if:true={contacts}>
+        <table class = "slds-table slds-table_cell-buffer slds-table_bordered">
+            <thead>
+                <tr>First Name</tr>
+                <tr>Last Name</tr>
+                <tr>Email</tr>
+            </thead>
+            <tbody>
+             <template for:each={contacts} for:item="con" >
+                <tr key = {con.id}>
+                            <td>{con.FirstName}</td>
+                            <td>{con.LastName}</td>
+                            <td>{con.Email}</td>
+                </tr>
+             </template>
+             <template if:true={error}>
+            <p style="color:red;">Error loading contacts: {error.message}</p>
+        </template>
+            </tbody>
+        </table>
+    </template>
+</lightning-card>
+</template>

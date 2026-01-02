@@ -1,0 +1,190 @@
+<template>
+    <section class="wide-modal slds-var-p-around_medium">
+        <!-- Modal Header -->
+        <div class="wide-modal__header slds-text-heading_medium slds-grid slds-grid_align-spread">
+            <strong>Create Quote</strong>
+            <lightning-button-icon 
+                icon-name="utility:close"
+                alternative-text="Close"
+                onclick={handleClose}
+                class="close-button">
+            </lightning-button-icon>
+        </div>
+
+        <!-- Modal Body -->
+        <div class="wide-modal__body">
+            <!-- Quote Info Card -->
+            <lightning-card icon-name="standard:quote">
+                <div class="slds-p-left_medium slds-p-right_medium slds-p-bottom_medium">
+                    <template if:false={contactData}>
+                        <lightning-spinner alternative-text="Loading..." size="medium"></lightning-spinner>
+                    </template>
+                    <template if:true={error}>
+                        <p class="slds-text-color_error">{error}</p>
+                    </template>
+                    <template if:true={contactData}>
+                        <div class="slds-grid slds-wrap slds-gutters">
+                            <div class="slds-col slds-size_1-of-2">
+                                <lightning-input label="Account" value={contactData.AccountName} disabled></lightning-input>
+                            </div>
+                            <div class="slds-col slds-size_1-of-2">
+                                <lightning-input label="Opportunity" value={contactData.OpportunityName} disabled></lightning-input>
+                            </div>
+                            <div class="slds-col slds-size_1-of-2">
+                                <lightning-input label="Contact" value={contactData.ContactName} disabled></lightning-input>
+                            </div>
+                            <div class="slds-col slds-size_1-of-2">
+                                <lightning-input type="date" label="Quote Date" data-id="QuoteDate__c" onchange={handleChange}></lightning-input>
+                            </div>
+                            <div class="slds-col slds-size_1-of-2">
+                                <lightning-input type="date" label="Quote Valid Date" data-id="QuoteValidDate__c" onchange={handleChange} required></lightning-input>
+                            </div>
+                            <div class="slds-col slds-size_1-of-2">
+                                <lightning-combobox label="Dispatch Through" data-id="Dispatch_Through__c"
+                                                    placeholder="--Select--"
+                                                    options={dispatchOptions}
+                                                    onchange={handleChange}>
+                                </lightning-combobox>
+                            </div>
+                            <div class="slds-col slds-size_1-of-2">
+                                <lightning-combobox label="Currency" data-id="Currency__c"
+                                                    placeholder="--Select Currency--"
+                                                    options={currencyOptions}
+                                                    onchange={handleChange}>
+                                </lightning-combobox>
+                            </div>
+                            <div class="slds-col slds-size_1-of-2">
+                                <lightning-input label="Buyer's Ref" data-id="Buyer_s_Ref__c" onchange={handleChange}></lightning-input>
+                            </div>
+                            <div class="slds-col slds-size_1-of-2">
+                                <lightning-combobox label="Status" data-id="Status__c"
+                                                    placeholder="Select a Status"
+                                                    options={statusOptions}
+                                                    onchange={handleChange}
+                                                    required>
+                                </lightning-combobox>
+                            </div>
+                        </div>
+                    </template>
+                </div>
+            </lightning-card>
+
+            <!-- Address Information -->
+            <div class="section-card">
+                <h3>Address Information</h3>
+                <div class="slds-grid slds-wrap slds-gutters">
+                    <div class="slds-col slds-size_1-of-2">
+                        <lightning-textarea label="Billing Address" data-id="Billing_Address__c" onchange={handleChange}></lightning-textarea>
+                    </div>
+                    <div class="slds-col slds-size_1-of-2">
+                        <lightning-textarea label="Shipping Address" data-id="Shipping_Address__c" onchange={handleChange}></lightning-textarea>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Terms and Condition -->
+            <div class="section-card">
+                <h3>Terms and Condition</h3>
+                <div class="slds-grid slds-wrap slds-gutters">
+                    <div class="slds-col slds-size_1-of-2">
+                        <lightning-combobox label="Payment Terms" data-id="Payment_Terms__c"
+                                            placeholder="--None--"
+                                            options={paymentTermsOptions}
+                                            onchange={handleChange}>
+                        </lightning-combobox>
+                    </div>
+                    <div class="slds-col slds-size_1-of-2">
+                        <lightning-combobox label="Delivery Terms" data-id="Delivery_Terms__c"
+                                            placeholder="Select an Option"
+                                            options={deliveryTermsOptions}
+                                            onchange={handleChange}>
+                        </lightning-combobox>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Additional Information -->
+            <div class="section-card">
+                <h3>Additional Information</h3>
+                <lightning-textarea label="Remarks" data-id="Remarks__c" onchange={handleChange}></lightning-textarea>
+            </div>
+
+            <!-- Quote Line Items (Editable Table) -->
+            <lightning-card>
+                <div class="quote-line-items-heading">
+                    Quote Line Items
+                </div>
+                <div class="quote-line-items-wrapper">
+                    <table class="slds-table slds-table_cell-buffer slds-table_bordered slds-table_fixed-layout">
+                        <thead>
+                            <tr class="slds-text-title_caps">
+                                <th scope="col">S.No</th>
+                                <th scope="col">Product</th>
+                                <th scope="col">Category</th>
+                                <th scope="col">Description</th>
+                                <th scope="col">UOM</th>
+                                <th scope="col">Qty</th>
+                                <th scope="col">Unit Price</th>
+                                <th scope="col">GST %</th>
+                                <th scope="col">Dis. Type</th>
+                                <th scope="col">Dis. Value</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <template if:true={quoteLineItems}>
+                                <template for:each={quoteLineItems} for:item="item">
+                                    <tr key={item.Id}>
+                                        <td>{item.SNo}</td>
+                                        <td>
+                                            <a href="javascript:void(0);" data-id={item.ProductId} onclick={handleNavigateToProduct}>
+                                                {item.ProductName}
+                                            </a>
+                                            <div class="dummy-product-id">
+                                                {item.ShortProductId}
+                                            </div>
+                                        </td>
+                                        <td>{item.Category__c}</td>
+                                        <td class="description-cell">{item.Description__c}</td>
+                                        <td>
+                                            <lightning-combobox value={item.UOM} options={uomOptions} data-id={item.Id} data-field="UOM" onchange={handleLineItemChange}></lightning-combobox>
+                                        </td>
+                                        <td>
+                                            <lightning-input type="number" value={item.Quantity} data-id={item.Id} data-field="Quantity" onchange={handleLineItemChange}></lightning-input>
+                                        </td>
+                                        <td>
+                                            <lightning-input type="number" value={item.UnitPrice} data-id={item.Id} data-field="UnitPrice" onchange={handleLineItemChange}></lightning-input>
+                                        </td>
+                                        <td>
+                                            <lightning-input type="number" value={item.GST} data-id={item.Id} data-field="GST" onchange={handleLineItemChange}></lightning-input>
+                                        </td>
+                                        <td>
+                                            <lightning-combobox value={item.DiscountType} options={discountTypeOptions} data-id={item.Id} data-field="DiscountType" onchange={handleLineItemChange}></lightning-combobox>
+                                        </td>
+                                        <td>
+                                            <lightning-input type="number" value={item.DiscountValue} data-id={item.Id} data-field="DiscountValue" onchange={handleLineItemChange}></lightning-input>
+                                        </td>
+                                    </tr>
+                                </template>
+                            </template>
+                            <template if:false={quoteLineItems}>
+                                <tr>
+                                    <td colspan="10" class="slds-text-align_center">
+                                        {lineItemsMessage}
+                                    </td>
+                                </tr>
+                            </template>
+                        </tbody>
+                    </table>
+                </div>
+            </lightning-card>
+
+            <!-- Submit Button -->
+            <div class="wide-modal__footer">
+                <lightning-button label="Create Quote"
+                                  variant="brand"
+                                  onclick={handleSubmit}>
+                </lightning-button>
+            </div>
+        </div>
+    </section>
+</template>

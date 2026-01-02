@@ -1,0 +1,57 @@
+<template>
+
+    <!-- CASE TITLE -->
+    <lightning-card title="Case Details">
+
+        <div class="slds-p-around_medium">
+
+            <!-- Case fields using LDS -->
+            <lightning-record-view-form
+                record-id={recordId}
+                object-api-name="Case">
+
+                <lightning-output-field field-name="CaseNumber"></lightning-output-field>
+                <lightning-output-field field-name="Subject"></lightning-output-field>
+                <lightning-output-field field-name="Status"></lightning-output-field>
+                <lightning-output-field field-name="Priority"></lightning-output-field>
+            </lightning-record-view-form>
+
+            <!-- Open Edit Form -->
+            <lightning-button 
+                class="slds-m-top_small"
+                label="Edit Case"
+                onclick={openEdit}>
+            </lightning-button>
+
+            <!-- Add Comment -->
+            <lightning-button 
+                class="slds-m-left_small slds-m-top_small"
+                label="Add Comment"
+                variant="brand"
+                onclick={openComment}>
+            </lightning-button>
+
+            <!-- Related Comments -->
+            <template if:true={comments}>
+                <h3 class="slds-m-top_medium">Comments</h3>
+
+                <template for:each={comments} for:item="com">
+                    <p key={com.Id}>• {com.CommentBody}</p>
+                </template>
+            </template>
+
+        </div>
+
+        <template if:true={showCommentModal}>
+        <c-usc-add-comment 
+            record-id={recordId}
+            onclosemodal={closeComment}>
+        </c-usc-add-comment>
+    </template>
+
+    </lightning-card>
+
+    <!-- Child modal -->
+    
+
+</template>

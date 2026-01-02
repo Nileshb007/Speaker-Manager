@@ -1,0 +1,146 @@
+<template>
+    <lightning-card>
+        <!-- Header -->
+        <div class="custom-card-header slds-text-heading_medium slds-text-align_center slds-p-around_small">
+            <strong>Send Email with Quote PDF</strong>
+        </div>
+
+        <hr class="custom-divider"/>
+
+        <div class="slds-p-around_small">
+            <!-- TO Field with Pills -->
+            <div class="slds-m-bottom_small">
+              <label class="slds-form-element__label">
+    <span class="slds-text-color_error">*</span> To
+</label>
+
+
+             <template for:each={toEmails} for:item="email">
+    <lightning-pill
+        key={email}
+        label={email}
+        name={email}
+        onremove={removeToEmail}
+    ></lightning-pill>
+</template>
+
+
+                <lightning-input
+    value={toEmailInput}
+    placeholder="Enter email and press Enter"
+    onchange={handleToInputChange}
+    onkeydown={handleToInputKeyDown}
+    class="to-input"
+></lightning-input>
+
+            </div>
+
+            <!-- Suggested Contact Email -->
+            <template if:true={contactEmail}>
+                <div class="slds-m-bottom_small">
+                    <div onclick={useSuggestedEmail} style="cursor: pointer;">
+                        <lightning-pill label={contactEmail}>
+                            <lightning-icon icon-name="standard:contact" alternative-text="Contact" slot="icon"></lightning-icon>
+                        </lightning-pill>
+                    </div>
+                </div>
+            </template>
+
+            <p class="slds-text-body_small slds-m-bottom_small slds-text-color_weak slds-m-top_xx-small">
+                <strong>Enter email addresses and press Enter to add as tags.</strong>
+            </p>
+
+       <!-- CC Field with Pills -->
+<!-- CC Field with Pills -->
+<div class="slds-m-bottom_medium">
+    <label class="slds-form-element__label">CC (Optional) :</label>
+
+    <!-- Pills -->
+    <template for:each={ccEmails} for:item="email">
+        <lightning-pill
+            key={email}
+            label={email}
+            name={email}
+            onremove={removeCcEmail}
+        ></lightning-pill>
+    </template>
+
+    <!-- Input -->
+    <lightning-input
+        value={ccEmailInput}
+        placeholder="Enter CC email and press Enter"
+        onchange={handleCcInputChange}
+        onkeydown={handleCcInputKeyDown}
+    ></lightning-input>
+</div>
+<!-- Suggested CC Email -->
+<template if:true={suggestedCcEmail}>
+    <div class="slds-m-bottom_xx-small">
+        <div onclick={useSuggestedCcEmail} style="cursor: pointer;">
+            <lightning-pill label={suggestedCcEmail}>
+                <lightning-icon icon-name="standard:email" alternative-text="Suggested CC" slot="icon"></lightning-icon>
+            </lightning-pill>
+        </div>
+    </div>
+</template>
+
+
+
+            <!-- Subject -->
+            <div class="slds-m-bottom_medium">
+                <lightning-input
+                    label="Subject"
+                    value={subject}
+                    onchange={handleSubjectChange}
+                    placeholder="Please Find Your Best Quotation Here"
+                    required
+                ></lightning-input>
+            </div>
+
+            <!-- Email Body -->
+            <div class="slds-m-bottom_medium slds-form-element">
+                 <span class="slds-text-color_error">*</span> Message
+                <lightning-input-rich-text
+                    value={emailBody}
+                    onchange={handleBodyChange}
+                    class="stable-rich-text"
+                    required
+                    name="emailBody"
+                ></lightning-input-rich-text>
+            </div>
+
+            <!-- PDF Preview -->
+            <div class="slds-m-bottom_medium">
+                <label class="slds-form-element__label">Quote PDF Preview</label>
+                <template if:true={quotePdfUrl}>
+                    <iframe
+                        src={quotePdfUrl}
+                        width="100%"
+                        height="400px"
+                        style="border: 1px solid #d8dde6; border-radius: 0.25rem;"
+                    ></iframe>
+                </template>
+                <template if:false={quotePdfUrl}>
+                    <p class="slds-text-color_weak">Loading PDF preview...</p>
+                </template>
+            </div>
+
+            <!-- Error -->
+            <template if:true={error}>
+                <p class="slds-text-color_error slds-m-top_medium">{error}</p>
+            </template>
+
+            <!-- Buttons -->
+            <div class="slds-m-top_medium slds-grid slds-grid_align-end">
+                <lightning-button label="Send Email" variant="brand" onclick={handleSend}></lightning-button>
+                <lightning-button label="Cancel" variant="neutral" onclick={handleCancel} class="slds-m-left_small"></lightning-button>
+            </div>
+
+             <template if:true={isSending}>
+            <div class="spinner-overlay">
+                <lightning-spinner alternative-text="Sending Email..." size="medium"></lightning-spinner>
+            </div>
+        </template>
+        </div>
+    </lightning-card>
+</template>

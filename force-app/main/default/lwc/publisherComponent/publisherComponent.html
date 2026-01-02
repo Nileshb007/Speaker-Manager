@@ -1,0 +1,17 @@
+<template>
+    <lightning-card title="Publisher Component" icon-name="standard:account">
+        <div class="slds-p-around_medium">
+            <lightning-input 
+                label="Enter Account Name" 
+                value={accountName} 
+                onchange={handleChange}>
+            </lightning-input>
+
+            <lightning-button 
+                label="Publish Message" 
+                variant="brand" 
+                onclick={publishMessage}>
+            </lightning-button>
+        </div>
+    </lightning-card>
+</template>

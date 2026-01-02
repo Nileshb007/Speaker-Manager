@@ -1,0 +1,23 @@
+<template>
+    <div class="container">
+        <!-- Top Half -->
+        <div class="top-half">
+            <div class="first-25">
+                <lightning-input type="text" label="First Input" placeholder="Enter first value"></lightning-input>
+            </div>
+            <div class="second-25">
+                <lightning-input type="text" label="Second Input" placeholder="Enter second value"></lightning-input>
+            </div>
+        </div>
+
+        <!-- Bottom Half -->
+        <div class="bottom-half">
+            <lightning-button 
+                variant="brand" 
+                label="Submit" 
+                title="Submit Data" 
+                onclick={handleSubmit}>
+            </lightning-button>
+        </div>
+    </div>
+</template>

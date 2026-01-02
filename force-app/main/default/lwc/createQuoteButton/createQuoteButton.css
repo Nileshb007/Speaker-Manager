@@ -1,0 +1,189 @@
+/* ================= MODAL CONTAINER ================= */
+.wide-modal {
+    position: fixed; /* proper viewport centering */
+    top: 1%; /* small top margin */
+    left: 50%;
+    transform: translateX(-50%);
+    width: 200vw;
+    max-width: 1400px;
+    max-height: 90vh; /* restrict height to viewport */
+    background: var(--lwc-colorBackground, #ffffff);
+    border-radius: 0.5rem;
+    padding: 0.3rem;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    z-index: 9999;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+}
+
+/* Modal Header */
+.wide-modal__header {
+    display: flex;
+    background: #F5F6F7;
+    justify-content: center;
+    align-items: center;
+    border-bottom: 1px solid #ffffff;
+    padding: 0.5rem 1rem;
+    position: relative;
+}
+
+.close-button {
+    position: absolute;
+    right: 1rem;
+    top: 50%;
+    transform: translateY(-50%);
+}
+
+/* Modal Body */
+.wide-modal__body {
+    flex: 1;
+    overflow-y: auto; /* enable vertical scrolling */
+    margin-top: 0.2rem;
+    padding: 0.5rem 1rem;
+}
+
+/* Modal Footer */
+.wide-modal__footer {
+    display: flex;
+    justify-content: flex-end;
+    gap: 0.3rem;
+    border-top: 1px solid #d8dde6;
+    padding: 0.3rem 1rem;
+}
+
+/* ================= SECTION CARDS ================= */
+.section-card {
+    border: 1px solid #d8dde6;
+    border-radius: 0.5rem;
+    padding: 1.25rem;
+    margin-bottom: 1.25rem;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+    background-color: #f9fafb; /* softer, faded background */
+}
+
+.section-card h3 {
+    font-size: 1.1rem;
+    font-weight: 700; /* bold text */
+    margin: -1.25rem -1.25rem 1rem -1.25rem;
+    padding: 0.75rem 1.25rem;
+    background-color: #e4e9f2; /* soft faded heading background */
+    border-bottom: 1px solid #d8dde6;
+    color: #16325c;
+    border-top-left-radius: 0.5rem;
+    border-top-right-radius: 0.5rem;
+}
+
+/* ================= QUOTE LINE ITEMS TABLE ================= */
+/* ================= QUOTE LINE ITEMS TABLE ================= */
+/* ================= QUOTE LINE ITEMS TABLE ================= */
+.quote-line-items-wrapper table {
+    width: 100%;
+    border-collapse: collapse;
+    table-layout: auto; /* columns size based on content */
+    font-size: 0.85rem;
+}
+
+/* Sticky header */
+.quote-line-items-wrapper thead th {
+    position: sticky;
+    top: 0;
+    z-index: 2;
+    background: #f0f4f8;
+    border-bottom: 2px solid #d8dde6;
+    padding: 0.25rem 0.35rem;
+    font-weight: 700;
+    color: #16325c;
+    text-align: center; /* center header text */
+}
+
+/* Table body cells */
+.quote-line-items-wrapper td {
+    vertical-align: middle;
+    border: 1px solid #d8dde6;
+    padding: 0.15rem 0.25rem; /* general padding */
+    line-height: 1.2;
+    white-space: normal;
+    font-weight: 600;
+    text-align: center; /* center text for most columns */
+}
+
+/* Description column adjustments */
+.quote-line-items-wrapper td:nth-child(4) {
+    text-align: left;        /* left-align description for readability */
+    padding: 0.25rem 0.5rem; /* extra internal padding */
+    white-space: normal;
+}
+
+/* Inputs & Combobox adjustments inside table */
+.quote-line-items-wrapper td lightning-input input,
+.quote-line-items-wrapper td lightning-combobox .slds-input {
+    height: 20px;
+    min-width: 40px;
+    width: 100%;
+    font-size: 0.85rem;
+    padding: 0.05rem 0.1rem;
+    text-align: center;
+}
+
+/* Column-specific widths (more flexible) */
+.quote-line-items-wrapper th:nth-child(1),
+.quote-line-items-wrapper td:nth-child(1) { width: 3%; }   /* S.No */
+.quote-line-items-wrapper th:nth-child(2),
+.quote-line-items-wrapper td:nth-child(2) { width: 12%; }  /* Product */
+.quote-line-items-wrapper th:nth-child(3),
+.quote-line-items-wrapper td:nth-child(3) { width: 10%; }  /* Category */
+.quote-line-items-wrapper th:nth-child(4),
+.quote-line-items-wrapper td:nth-child(4) { width: auto; } /* Description */
+.quote-line-items-wrapper th:nth-child(5),
+.quote-line-items-wrapper td:nth-child(5) { width: 6%; }   /* UOM */
+.quote-line-items-wrapper th:nth-child(6),
+.quote-line-items-wrapper td:nth-child(6) { width: 5%; }   /* Qty */
+.quote-line-items-wrapper th:nth-child(7),
+.quote-line-items-wrapper td:nth-child(7) { width: 7%; }   /* Unit Price */
+.quote-line-items-wrapper th:nth-child(8),
+.quote-line-items-wrapper td:nth-child(8) { width: 6%; }   /* GST */
+.quote-line-items-wrapper th:nth-child(9),
+.quote-line-items-wrapper td:nth-child(9) { width: 7%; }   /* Discount Type */
+.quote-line-items-wrapper th:nth-child(10),
+.quote-line-items-wrapper td:nth-child(10) { width: 6%; }  /* Discount Value */
+
+/* Delete icon */
+.delete-icon {
+    color: #ba0517;
+}
+
+/* Responsive table scroll */
+@media (max-width: 768px) {
+    .quote-line-items-wrapper table,
+    .quote-line-items-wrapper thead,
+    .quote-line-items-wrapper tbody,
+    .quote-line-items-wrapper tr,
+    .quote-line-items-wrapper td,
+    .quote-line-items-wrapper th {
+        display: block;
+        width: 100%;
+    }
+
+    .quote-line-items-wrapper td,
+    .quote-line-items-wrapper th {
+        text-align: left;
+    }
+}
+/* Compact header title */ 
+.quote-line-items-heading {
+    font-size: 1rem; /* same as modal header strong */
+    color: #16325c;     /* same color */
+    font-weight: 500;   /* make it bold */
+    text-align: center; /* optional: center it */
+    margin-bottom: 0.75rem; /* spacing below heading */
+}
+.dummy-product-id {
+    font-size: 0.75rem;
+    color: #666;
+    margin-top: 2px;
+}
+.description-cell {
+    padding: 0.5rem;
+    text-align: center;
+}

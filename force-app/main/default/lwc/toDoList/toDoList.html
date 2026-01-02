@@ -1,0 +1,33 @@
+<template>
+    <lightning-card title="To-Do List App">
+        <!-- Input + Add Button -->
+        <lightning-input 
+            placeholder="Enter task" 
+            value={newTask} 
+            onchange={handleInputChange}>
+        </lightning-input>
+
+        <lightning-button 
+            label="Add Task" 
+            onclick={addTask} 
+            class="slds-m-top_small">
+        </lightning-button>
+
+        <!-- Render tasks if exist -->
+        <template if:true={tasks.length}>
+            <template iterator:it={tasks}>
+                <p key={it.value.id}>
+                  
+                    <button data-id={it.value.id} onclick={deleteTask}>❌</button>
+                    <template if:true={it.first}>(First)</template>
+                    <template if:true={it.last}>(Last)</template>
+                </p>
+            </template>
+        </template>
+
+        <!-- Show message if no tasks -->
+        <template if:false={tasks.length}>
+            <p>No tasks yet! Add your first task.</p>
+        </template>
+    </lightning-card>
+</template>
